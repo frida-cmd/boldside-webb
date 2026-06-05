@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boldside – Ledarutveckling & HR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --korall: #D4623A;
+      --mork: #1C1713;
+      --text: #2A2118;
+      --kram: #F5EEE4;
+      --kram-djup: #EDE3D6;
+      --subtil: #9A8F84;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--kram);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 6%;
+      position: sticky;
+      top: 0;
+      background: var(--kram);
+      z-index: 100;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--mork);
+      letter-spacing: -0.3px;
+    }
+    .logo span { color: var(--korall); }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--korall); }
+    .nav-cta {
+      background: var(--mork);
+      color: #fff !important;
+      padding: 0.6rem 1.3rem;
+      border-radius: 100px;
+      font-size: 0.88rem !important;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-cta:hover { background: var(--korall) !important; color: #fff !important; }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 6% 4rem;
+      background: var(--kram);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -1px;
+      color: var(--mork);
+      max-width: 1100px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--korall);
+    }
+    .hero-sub {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-sub p {
+      font-size: 1rem;
+      color: var(--subtil);
+      max-width: 380px;
+      line-height: 1.7;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--mork);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-pill:hover { background: var(--korall); }
+
+    /* DIVIDER */
+    hr {
+      border: none;
+      border-top: 1px solid var(--kram-djup);
+      margin: 0 6%;
+    }
+
+    /* KUNDER STRIPE */
+    .kunder-stripe {
+      padding: 2.5rem 6%;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .kunder-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--subtil);
+      white-space: nowrap;
+    }
+    .kunder-loggor {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .kunder-loggor span {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--kram-djup);
+      filter: contrast(0.4);
+      letter-spacing: 1px;
+    }
+
+    /* SECTION BASE */
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--korall);
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--mork);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.2rem;
+    }
+    h2 em {
+      font-style: italic;
+      color: var(--korall);
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--subtil);
+      max-width: 520px;
+      margin-bottom: 3.5rem;
+      line-height: 1.75;
+    }
+
+    /* TJÄNSTER */
+    .tjanster { background: var(--kram-djup); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--kram-djup);
+      border: 1px solid #D9CEBC;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card {
+      background: var(--kram);
+      padding: 2.5rem;
+    }
+    .card-nr {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--korall);
+      margin-bottom: 1rem;
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--mork);
+      line-height: 1.1;
+    }
+    .card p { font-size: 0.92rem; color: var(--subtil); line-height: 1.7; }
+
+    /* HUR VI JOBBAR */
+    .hur { background: var(--kram); }
+    .steg-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 3rem;
+    }
+    .steg-nr {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-style: italic;
+      color: var(--kram-djup);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .steg h4 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--mork);
+    }
+    .steg p { font-size: 0.9rem; color: var(--subtil); line-height: 1.7; }
+
+    /* CTA */
+    .cta {
+      background: var(--mork);
+      color: #fff;
+      text-align: center;
+    }
+    .cta .section-label { color: var(--korall); }
+    .cta h2 { color: #fff; margin-bottom: 1.2rem; }
+    .cta h2 em { color: var(--korall); }
+    .cta p { color: #8A7F74; margin-bottom: 2.5rem; font-size: 1rem; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .btn-pill-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--korall);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .btn-pill-light:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 6%;
+      background: var(--mork);
+      border-top: 1px solid #2E2820;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #5A5047;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    footer .logo { font-size: 1.1rem; color: #5A5047; }
+    footer a { color: var(--korall); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Bold<span>.</span></div>
+    <div class="nav-links">
+      <a href="#tjanster">Tjänster</a>
+      <a href="#hur">Hur vi jobbar</a>
+      <a href="#kontakt" class="nav-cta">Kontakt ↗</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>
+      Bygg ledare<br>
+      människor vill <em>följa.</em><br>
+      Bygg kulturer<br>
+      människor inte vill <em>lämna.</em>
+    </h1>
+    <div class="hero-sub">
+      <p>Boldside hjälper organisationer i Australien att omvandla sin arbetsplatskultur och utveckla chefer som skapar resultat – inte bara håller möten.</p>
+      <a href="#kontakt" class="btn-pill">Boka ett samtal ↗</a>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- KUNDER STRIPE -->
+  <div class="kunder-stripe">
+    <span class="kunder-label">Kunder vi jobbat med</span>
+    <div class="kunder-loggor">
+      <span>BCG</span>
+      <span>ANZ</span>
+      <span>RALPH LAUREN</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- TJÄNSTER -->
+  <section class="tjanster" id="tjanster">
+    <p class="section-label">Vad vi gör</p>
+    <h2>Tre sätt vi<br>jobbar med er</h2>
+    <p class="lead">Inga generiska program. Varje insats är skräddarsydd efter er situation, er kultur och era mål.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-nr">01.</div>
+        <h3>Kulturförändring</h3>
+        <p>Skräddarsydda workshops som hjälper er att sätta ord på kulturen ni vill ha – och faktiskt bygga den. Inte en endagsevent, utan ett förändrat sätt att jobba.</p>
+      </div>
+      <div class="card">
+        <div class="card-nr">02.</div>
+        <h3>Ledarutveckling</h3>
+        <p>Praktiska program som utvecklar chefer på alla nivåer. Vi fokuserar på beteenden som gör skillnad på riktigt – inte teorier som stannar i salen.</p>
+      </div>
+      <div class="card">
+        <div class="card-nr">03.</div>
+        <h3>HR-rådgivning</h3>
+        <p>Strategisk rådgivning för ledningsgrupper som vill att personal och kultur ska vara en affärskritisk funktion, inte en supportavdelning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUR VI JOBBAR -->
+  <section class="hur" id="hur">
+    <p class="section-label">Hur vi jobbar</p>
+    <h2>Nära, konkret<br>och utan <em>fluff.</em></h2>
+    <p class="lead">Vi börjar alltid med att förstå er situation innan vi föreslår något. Sedan levererar vi det ni faktiskt behöver.</p>
+    <div class="steg-lista">
+      <div class="steg">
+        <div class="steg-nr">01</div>
+        <h4>Vi lyssnar</h4>
+        <p>Första mötet handlar om er – vad som fungerar, vad som gnisslar och vad ni egentligen försöker uppnå.</p>
+      </div>
+      <div class="steg">
+        <div class="steg-nr">02</div>
+        <h4>Vi designar</h4>
+        <p>Utifrån er kontext tar vi fram ett upplägg med tydliga leverabler och realistiska förväntningar.</p>
+      </div>
+      <div class="steg">
+        <div class="steg-nr">03</div>
+        <h4>Vi levererar</h4>
+        <p>Program, workshops och coaching som håller i verkligheten – inte bara under själva dagen.</p>
+      </div>
+      <div class="steg">
+        <div class="steg-nr">04</div>
+        <h4>Vi följer upp</h4>
+        <p>Vi mäter vad som förändrats och ser till att ni har ett ramverk att använda på egen hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="kontakt">
+    <p class="section-label">Redo att börja?</p>
+    <h2>Låt oss prata om<br>er <em>situation.</em></h2>
+    <p>Inget förslag, inget åtagande – bara ett samtal om vad ni behöver.</p>
+    <a href="mailto:hello@boldside.com.au" class="btn-pill-light">hello@boldside.com.au ↗</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">Bold<span style="color:#5A5047">.</span></div>
+    <span>© 2026 Boldside. Sydney, Australia.</span>
+    <a href="mailto:hello@boldside.com.au">hello@boldside.com.au</a>
+  </footer>
+
+</body>
+</html>
